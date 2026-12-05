@@ -79,10 +79,10 @@ class EditMenuRoute extends PopupRoute<void> {
   bool get barrierDismissible => true;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 405);
+  Duration get transitionDuration => Duration.zero;
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 150);
+  Duration get reverseTransitionDuration => Duration.zero;
 
   @override
   Widget buildModalBarrier() => const SizedBox.shrink();
@@ -118,7 +118,7 @@ class _EditMenuState extends State<_EditMenu>
     with SingleTickerProviderStateMixin {
   late final AnimationController _unfold = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 450),
+    duration: Duration.zero,
   );
   late final _unfolded = CurvedAnimation(parent: _unfold, curve: _unfoldCurve);
   late final _opened = CurvedAnimation(

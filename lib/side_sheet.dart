@@ -10,8 +10,8 @@ import 'package:prism_ui/sheet_navigator.dart';
 import 'package:prism_ui/surface.dart';
 import 'package:prism_ui/theme_data.dart';
 
-const Duration _sideSheetEnterDuration = Duration(milliseconds: 300);
-const Duration _sideSheetExitDuration = Duration(milliseconds: 200);
+const Duration _sideSheetEnterDuration = Duration.zero;
+const Duration _sideSheetExitDuration = Duration.zero;
 const Curve _sideSheetCurve = Easing.standardDecelerate;
 
 const double _minWidth = 360;

@@ -278,12 +278,10 @@ mixin CardRouteMixin<T> on ModalRoute<T> {
   String? get barrierLabel => null;
 
   @override
-  Duration get transitionDuration =>
-      _settlingTimeOf(openSpring, openLaunchSpeed);
+  Duration get transitionDuration => Duration.zero;
 
   @override
-  Duration get reverseTransitionDuration =>
-      _settlingTimeOf(closeSpring, closeLaunchSpeed);
+  Duration get reverseTransitionDuration => Duration.zero;
 
   @override
   DelegatedTransitionBuilder? get delegatedTransition => _cardRouteMotion;
@@ -378,6 +376,11 @@ mixin CardRouteMixin<T> on ModalRoute<T> {
   @protected
   TickerFuture settleTo(double target, {double? velocity}) {
     final controller = this.controller!;
+    final navContext = navigator?.context;
+    if (navContext != null && MediaQuery.disableAnimationsOf(navContext)) {
+      controller.value = target;
+      return TickerFuture.complete();
+    }
     final from = controller.value;
     final opens = target == 1;
     final simulation = SpringSimulation(

@@ -32,7 +32,7 @@ const double _pressedDarkDefaultShare = 0.5;
 
 // UIAlertController on iOS 27 grows in from 1.2 times its size and only fades
 // out, both on one critically damped spring that settles in 0.404 s.
-const _alertDuration = Duration(milliseconds: 404);
+const _alertDuration = Duration.zero;
 const double _alertEntryScale = 1.2;
 final _alertSpring = SpringCurve(
   SpringDescription.withDurationAndBounce(

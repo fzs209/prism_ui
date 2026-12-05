@@ -155,16 +155,8 @@ mixin DragBackRouteMixin<T> on ModalRoute<T> {
             }
           });
     }
-    if (!controller.isAnimating) {
-      return null;
-    }
-    controller.animateBackWith(
-      ArrivingSimulation(
-        SpringSimulation(_releaseSpring, controller.value, target, -speed),
-        end: target,
-      ),
-    );
-    return whenStopped(controller);
+    controller.value = target;
+    return null;
   }
 
   double _releaseSpeedOf(double speed) {
@@ -565,30 +557,15 @@ class _DragFollower {
     Offset? velocity,
     bool endsOnArrival = false,
   }) {
-    final from = velocity ?? _velocity;
-    _arrival = endsOnArrival && target.dx != _value.dx ? target.dx : null;
-    _x = SpringSimulation(
-      spring,
-      _value.dx,
-      target.dx,
-      from.dx,
-      snapToEnd: true,
-    );
-    _y = SpringSimulation(
-      spring,
-      _value.dy,
-      target.dy,
-      from.dy,
-      snapToEnd: true,
-    );
-    if (_ticker.isActive) {
-      _setOff = _now;
-    } else {
-      _now = Duration.zero;
-      _setOff = Duration.zero;
-      _ticker.start();
-    }
-    return (_rest ??= Completer<void>.sync()).future;
+    // Reduced-motion fork: land on the target without the spring.
+    _ticker.stop();
+    _x = null;
+    _y = null;
+    _value = target;
+    _velocity = Offset.zero;
+    _onChanged();
+    _settle();
+    return Future<void>.value();
   }
 
   void stop() {

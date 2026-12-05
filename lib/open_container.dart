@@ -485,6 +485,13 @@ class _OpenContainerRoute<T> extends ModalRoute<T>
   /// Lets the page go to the tile from where the drag holds it, carrying on
   /// at the speed it follows the finger.
   void _dismissFromDrag() {
+    final dismissContext = subtreeContext;
+    if (dismissContext != null &&
+        MediaQuery.disableAnimationsOf(dismissContext)) {
+      controller!.value = 0;
+      _updateOpenSnapshot();
+      return;
+    }
     final size = dragBackExtent;
     final textDirection =
         Directionality.maybeOf(subtreeContext!) ?? TextDirection.ltr;

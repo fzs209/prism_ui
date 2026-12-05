@@ -15,7 +15,7 @@ class TabController extends ChangeNotifier {
        assert(initialIndex >= 0 && (length == 0 || initialIndex < length)),
        _index = initialIndex,
        _previousIndex = initialIndex,
-       _animationDuration = animationDuration ?? kTabScrollDuration,
+       _animationDuration = Duration.zero, // Reduced-motion fork.
        _animationController = AnimationController.unbounded(
          value: initialIndex.toDouble(),
          vsync: vsync,

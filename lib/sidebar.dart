@@ -77,6 +77,12 @@ class _NavigationSidebarState extends State<NavigationSidebar>
   );
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _overlayExpansion.duration = context.motionDuration(_expandDuration);
+  }
+
+  @override
   void didUpdateWidget(covariant NavigationSidebar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.onToggle != null && _overlayController.isShowing) {
@@ -519,6 +525,12 @@ class _SelectionIndicatorState extends State<_SelectionIndicator>
     value: 1,
   );
   late int _from = widget.index;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.duration = context.motionDuration(_indicatorDuration);
+  }
 
   @override
   void didUpdateWidget(covariant _SelectionIndicator oldWidget) {

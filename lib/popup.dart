@@ -68,11 +68,11 @@ const _maxContentBlur = 8.0;
 
 const _overshootPerLongestSide = 0.1;
 
-const _openDuration = Duration(milliseconds: 450);
+const _openDuration = Duration.zero;
 
-const _dismissDuration = Duration(milliseconds: 500);
+const _dismissDuration = Duration.zero;
 
-const _shrinkDuration = Duration(milliseconds: 200);
+const _shrinkDuration = Duration.zero;
 
 /// How far a popup with no control to return into shrinks toward its anchor
 /// as it fades, as an iOS context menu does.
@@ -2203,6 +2203,10 @@ class _PopupMenuState extends State<PopupMenu>
   }
 
   TickerFuture _springTo(double target, SpringDescription spring) {
+    if (context.disableAnimations) {
+      _unfold.value = target;
+      return TickerFuture.complete();
+    }
     return _unfold.animateWith(
       SpringSimulation(spring, _unfold.value, target, _unfold.velocity),
     );

@@ -198,9 +198,8 @@ class _HoverMark {
     double target,
     SpringDescription spring,
   ) {
-    controller.animateWith(
-      SpringSimulation(spring, controller.value, target, controller.velocity),
-    );
+    // Reduced-motion fork: land on the target without the spring.
+    controller.value = target;
   }
 
   /// Where the button under the pointer shows in the area now, cut by the

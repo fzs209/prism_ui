@@ -220,6 +220,9 @@ class _AppScrollbarState extends RawScrollbarState<_AppScrollbar> {
 
   @override
   void didChangeDependencies() {
+    _emphasis.duration =
+        context.motionDuration(const Duration(milliseconds: 120));
+    _presence.duration = context.motionDuration(widget.fadeDuration);
     final theme = Theme.of(context);
     _colorScheme = theme.colorScheme;
     _platform = theme.platform;

@@ -1,6 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:prism_ui/context.dart';
 import 'package:prism_ui/prism_list.dart';
 
 const _defaultDuration = Duration(milliseconds: 300);
@@ -83,7 +84,7 @@ class _KeyedAnimatedListState<T> extends State<KeyedAnimatedList<T>>
   @override
   void didUpdateWidget(covariant KeyedAnimatedList<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _transition.duration = widget.duration;
+    _transition.duration = context.motionDuration(widget.duration);
     if (!identical(oldWidget.items, widget.items)) {
       _applyItems(widget.items);
     }
@@ -178,7 +179,7 @@ class _KeyedAnimatedListState<T> extends State<KeyedAnimatedList<T>>
     return _SlideOnMove(
       key: ValueKey(entry.key),
       generation: _generation,
-      duration: widget.duration,
+      duration: context.motionDuration(widget.duration),
       child: _RowPresence(animation: animation, child: row),
     );
   }
@@ -248,13 +249,13 @@ class _SlideOnMoveState extends State<_SlideOnMove>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: widget.duration,
+    duration: Duration.zero,
   );
 
   @override
   void didUpdateWidget(covariant _SlideOnMove oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _controller.duration = widget.duration;
+    _controller.duration = context.motionDuration(widget.duration);
   }
 
   @override

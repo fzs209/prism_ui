@@ -476,6 +476,10 @@ class _BannerState extends State<_Banner> with TickerProviderStateMixin {
     required double to,
     double velocity = 0,
   }) {
+    if (context.disableAnimations) {
+      controller.value = to;
+      return;
+    }
     controller
         .animateWith(SpringSimulation(_dropSpring, from, to, velocity))
         .then((_) {
@@ -488,10 +492,11 @@ class _BannerState extends State<_Banner> with TickerProviderStateMixin {
   Future<void> _exit() async {
     _drag.stop();
     if (widget.stacked) {
+      _fade.duration = context.motionDuration(_exitDuration);
       _fade.animateBack(0, curve: Curves.easeIn);
     }
     await _drop
-        .animateTo(0, duration: _exitDuration, curve: Curves.easeIn)
+        .animateTo(0, duration: context.motionDuration(_exitDuration), curve: Curves.easeIn)
         .orCancel
         .catchError((_) {});
     if (mounted) {

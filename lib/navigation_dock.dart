@@ -392,24 +392,8 @@ class _Spring extends ChangeNotifier implements ValueListenable<double> {
   }
 
   void springTo(double target, SpringDescription spring) {
-    _simulation = SpringSimulation(
-      spring,
-      _value,
-      target,
-      velocity,
-      tolerance: Tolerance(
-        distance: rest,
-        velocity: rest * math.sqrt(spring.stiffness / spring.mass),
-      ),
-    );
-    _spring = spring;
-    _target = target;
-    if (_ticker.isActive) {
-      _start = _now;
-      return;
-    }
-    _now = _start = 0;
-    _ticker.start();
+    // Reduced-motion fork: land on the target without the spring.
+    jumpTo(target);
   }
 
   void jumpTo(double value) {

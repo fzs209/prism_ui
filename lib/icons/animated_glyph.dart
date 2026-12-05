@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:prism_ui/context.dart';
 import 'package:prism_ui/icons/glyph.dart';
 import 'package:prism_ui/icons/glyph_icon.dart';
 
@@ -33,6 +34,13 @@ class _AnimatedGlyphState extends State<AnimatedGlyph>
     duration: _fillDuration,
   );
   late final Listenable _animation = Listenable.merge([_fill, _pop]);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _controller.duration = context.motionDuration(_fillDuration);
+    _pop.duration = context.motionDuration(_fillDuration);
+  }
 
   @override
   void didUpdateWidget(covariant AnimatedGlyph oldWidget) {

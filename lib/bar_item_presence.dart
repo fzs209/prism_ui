@@ -5,6 +5,7 @@ import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
+import 'package:prism_ui/context.dart';
 import 'package:prism_ui/icons/glyph_icon.dart';
 import 'package:prism_ui/liquid_glass.dart';
 import 'package:prism_ui/navigator.dart';
@@ -289,6 +290,10 @@ class _BarItemPresenceState extends State<BarItemPresence>
   }
 
   void _settle(double target) {
+    if (context.disableAnimations) {
+      _presence.value = target;
+      return;
+    }
     if (widget._kind == _PresenceKind.held) {
       _presence.value = target;
       return;
@@ -368,10 +373,14 @@ class _BarItemPresenceState extends State<BarItemPresence>
     leaving._handOver();
     if (!_sameGlyph(glyph, leavingGlyph)) {
       final from = swapped == null ? 0.0 : 1 - swapped;
-      _swap.animateWith(
-        SpringSimulation(_presenceSpring, from, 1, 0, snapToEnd: true),
-      );
-      _pulse.forward(from: pulsed ?? 0);
+      if (context.disableAnimations) {
+        _swap.value = 1;
+      } else {
+        _swap.animateWith(
+          SpringSimulation(_presenceSpring, from, 1, 0, snapToEnd: true),
+        );
+        _pulse.forward(from: pulsed ?? 0);
+      }
       setState(() => _swapped = leavingGlyph);
     }
     _presence.value = 1;

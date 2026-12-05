@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
+import 'package:prism_ui/context.dart';
 
 class _ChildEntry {
   _ChildEntry({
@@ -123,11 +124,11 @@ class _PageTransitionSwitcherState extends State<PageTransitionSwitcher>
       return;
     }
     final primaryController = AnimationController(
-      duration: widget.duration,
+      duration: context.motionDuration(widget.duration),
       vsync: this,
     );
     final secondaryController = AnimationController(
-      duration: widget.duration,
+      duration: context.motionDuration(widget.duration),
       vsync: this,
     );
     if (shouldAnimate) {

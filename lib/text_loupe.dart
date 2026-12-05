@@ -89,9 +89,7 @@ class _TextLoupeState extends State<TextLoupe> with TickerProviderStateMixin {
   }
 
   void _growIn() {
-    _grow.animateWith(
-      SpringSimulation(_loupeGrowSpring, _grow.value, 1, _grow.velocity),
-    );
+    _grow.value = 1;
   }
 
   void _onInfoChanged() {
@@ -110,9 +108,7 @@ class _TextLoupeState extends State<TextLoupe> with TickerProviderStateMixin {
     if (_targetX == null) {
       _x.value = target;
     } else if (_targetX != target) {
-      _x.animateWith(
-        SpringSimulation(_loupeFollowSpring, _x.value, target, _x.velocity),
-      );
+      _x.value = target;
     }
     _targetX = target;
   }

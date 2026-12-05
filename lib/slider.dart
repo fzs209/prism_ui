@@ -80,6 +80,12 @@ class _SliderState extends State<Slider> with SingleTickerProviderStateMixin {
       _range == 0 ? 0 : ((widget.value - widget.min) / _range).clamp(0.0, 1.0);
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _activation.duration = context.motionDuration(_activationDuration);
+  }
+
+  @override
   void dispose() {
     _activation.dispose();
     super.dispose();

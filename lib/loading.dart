@@ -372,6 +372,15 @@ class _LoadingBarState extends State<LoadingBar> with TickerProviderStateMixin {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _presence.duration =
+        context.motionDuration(const Duration(milliseconds: 240));
+    _presence.reverseDuration =
+        context.motionDuration(const Duration(milliseconds: 200));
+  }
+
+  @override
   void didUpdateWidget(LoadingBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (widget.active == oldWidget.active) {

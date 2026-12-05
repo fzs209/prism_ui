@@ -123,7 +123,7 @@ class SnapSheetRoute<T> extends PopupRoute<T>
   void _drag(double value) => controller!.value = value;
 
   void _restore(double velocity) {
-    controller!.animateWith(_presentation(1, velocity));
+    controller!.value = 1;
   }
 
   /// Springs back while a guard decides, and leaves from there with
@@ -185,7 +185,7 @@ class SnapSheetRoute<T> extends PopupRoute<T>
   }
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 500);
+  Duration get transitionDuration => Duration.zero;
 
   @override
   Duration get reverseTransitionDuration => transitionDuration;
