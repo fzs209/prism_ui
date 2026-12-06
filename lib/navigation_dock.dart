@@ -755,7 +755,8 @@ class _ElasticPressState extends State<ElasticPress>
   void _swell(Offset origin) {
     _origin = origin;
     _releasing = false;
-    _lift.springTo(1, _pressSpring);
+    // Reduced-motion fork: a press does not swell the panel.
+    _lift.springTo(0, _pressSpring);
   }
 
   void _handlePointerDown(PointerDownEvent event) {
@@ -788,8 +789,9 @@ class _ElasticPressState extends State<ElasticPress>
                 position.dy.clamp(panel.top, panel.bottom),
               )
         : position - _origin;
-    _pullX.springTo(_rubberBand(pull.dx, limit), _trackSpring);
-    _pullY.springTo(_rubberBand(pull.dy, limit), _trackSpring);
+    // Reduced-motion fork: a press does not stretch the panel.
+    _pullX.springTo(0, _trackSpring);
+    _pullY.springTo(0, _trackSpring);
   }
 
   void _handlePointerEnd(PointerEvent event) {
@@ -840,10 +842,7 @@ class _ElasticPressState extends State<ElasticPress>
       return;
     }
     _hovers = math.max(0, _hovers + (entered ? 1 : -1));
-    _hover.springTo(
-      widget.enabled && _hovers > 0 ? _hoverSwell : 0,
-      _settleSpring,
-    );
+    _hover.springTo(0, _settleSpring);
   }
 
   @override
@@ -1216,13 +1215,9 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
   }
 
   void _wobble() {
-    final velocity = _lens.velocity;
-    final braking = math.max(0.0, -_lens.acceleration * velocity.sign);
-    final target =
-        _jellyStretch * _saturate(velocity.abs() / _jellySpeed) -
-        _jellySquash * _saturate(braking / _jellyBrake);
-    if (target != _jelly.target) {
-      _jelly.springTo(target, _jellySpring);
+    // Reduced-motion fork: the lens does not stretch or squash.
+    if (_jelly.target != 0) {
+      _jelly.springTo(0, _jellySpring);
     }
   }
 
@@ -1340,7 +1335,7 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
   }
 
   void _settleSwell(SpringDescription spring) {
-    final target = _cursor == null ? 0.0 : _hoverSwell;
+    const target = 0.0;
     if (_pointer == null && _swell.target != target) {
       _swell.springTo(target, spring);
     }
@@ -1374,7 +1369,7 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
       ..addPosition(event.timeStamp, event.localPosition);
     _hoverShow.springTo(0, _fadeSpring);
     _hoverAt.value = null;
-    _swell.springTo(1, _pressSpring);
+    _swell.springTo(0, _pressSpring);
     _glowAt = event.localPosition;
     _glowSpread.jumpTo(0);
     _glow.springTo(1, _glowInSpring);
@@ -1420,7 +1415,7 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
     _pressX = localPosition.dx;
     _dragging = false;
     _dropping = false;
-    _lift.springTo(1, _liftSpring);
+    _lift.springTo(0, _liftSpring);
     _lens.springTo(index.toDouble(), _travelSpring);
   }
 
@@ -1434,13 +1429,7 @@ class _FloatingNavigationBarState extends State<FloatingNavigationBar>
       }
       _dragging = true;
     }
-    final size = context.size!;
-    final overshoot =
-        localPosition.dx - localPosition.dx.clamp(0.0, size.width);
-    _stretch.springTo(
-      _rubberBand(overshoot, size.shortestSide * _pullLimit),
-      _trackSpring,
-    );
+    _stretch.springTo(0, _trackSpring);
     final position = _positionAt(localPosition);
     _lens.springTo(position, _followSpring);
     final index = _indexAt(position);

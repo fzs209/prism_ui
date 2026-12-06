@@ -135,16 +135,9 @@ class SnapSheetRoute<T> extends PopupRoute<T>
     unawaited(_dismiss());
   }
 
-  _SheetSpring _presentation(double target, double velocity) {
-    final from = controller!.value;
-    final launch = _launch(target - from, velocity, overshoots: false);
-    return _SheetSpring(
-      from: from,
-      to: target,
-      velocity: launch.velocity,
-      ratio: launch.ratio,
-      tolerance: _presentationTolerance,
-    );
+  Simulation _presentation(double target, double velocity) {
+    // Reduced-motion fork: sheets present and dismiss instantly.
+    return _InstantSimulation(target);
   }
 
   @override
@@ -245,6 +238,23 @@ double _overshootOf(double stretch, double extent) {
   }
   final reach = math.min(stretch, extent * 0.99);
   return extent / _rubberBandCoefficient * reach / (extent - reach);
+}
+
+/// A simulation already at rest on its target, so a route presents or
+/// dismisses in a single frame.
+class _InstantSimulation extends Simulation {
+  _InstantSimulation(this.value);
+
+  final double value;
+
+  @override
+  double x(double time) => value;
+
+  @override
+  double dx(double time) => 0;
+
+  @override
+  bool isDone(double time) => true;
 }
 
 /// SpringSimulation picks its solution by the sign of a discriminant that a
@@ -759,22 +769,8 @@ class _SheetModel extends ChangeNotifier {
   }
 
   void _settleTo(int stop, double velocity) {
-    final stops = _stops;
-    final offset = _heightIn(stops) - stops[stop];
-    if (offset.abs() < _settleTolerance.distance &&
-        velocity.abs() < _settleTolerance.velocity) {
-      _rest(stop);
-      return;
-    }
-    final launch = _launch(-offset, velocity, overshoots: true);
-    _activity = _Settling(stop, offset, launch.velocity, launch.ratio);
-    _measureBeforeMoving();
-    settling.value = true;
-    if (!_ticker.isActive) {
-      _lastTick = SchedulerBinding.instance.currentSystemFrameTimeStamp;
-      _ticker.start();
-    }
-    _changed();
+    // Reduced-motion fork: a released drag rests on its detent at once.
+    _rest(stop);
   }
 
   void _tick(Duration _) {

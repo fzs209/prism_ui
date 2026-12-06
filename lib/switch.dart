@@ -166,10 +166,12 @@ class _SwitchState extends State<Switch> with TickerProviderStateMixin {
   Rect _thumbIn(Rect track, bool rtl) {
     final on = _toggle.value;
     final stretch = math.sin(math.pi * on.clamp(0.0, 1.0));
+    // Reduced-motion fork: a press does not enlarge the thumb.
+    final press = context.disableAnimations ? 0.0 : _press.value;
     final size = Size.lerp(
       Size.lerp(const Size.square(_thumb), _midThumb, stretch),
       const Size.square(_heldThumb) + _heldStretch * stretch,
-      _press.value,
+      press,
     )!;
     final along =
         track.height / 2 + (track.width - track.height) * _position.value;
@@ -188,7 +190,7 @@ class _SwitchState extends State<Switch> with TickerProviderStateMixin {
     final enabled = widget.onChanged != null;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final on = _toggle.value.clamp(0.0, 1.0);
-    final lift = _press.value;
+    final lift = context.disableAnimations ? 0.0 : _press.value;
     final track = Rect.fromCenter(
       center: size.center(Offset.zero),
       width: Switch.trackWidth,
